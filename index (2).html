@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4d66d">
+<title>Dear Paola — 18 Chapters of You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+ --butter:#fff7d9;--pale:#fffbea;--cream:#fffdf2;--soft:#f9e9a8;
+ --sun:#f5d35f;--gold:#e6bd45;--deep:#9a7620;--ink:#57451b;
+ --line:#ead99a;--shadow:rgba(130,98,20,.15);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--butter);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
+.page{min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;padding:88px 20px 65px;overflow:hidden}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600}
+h1{font-size:clamp(43px,9vw,82px);line-height:1.04;margin:12px 0}
+h2{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:10px 0 18px}
+p{line-height:1.9}
+.script{font-family:'Caveat',cursive}
+.eyebrow{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;font-weight:700;color:var(--deep)}
+.btn{border:1px solid var(--gold);border-radius:40px;padding:14px 23px;background:var(--sun);color:var(--ink);font-weight:700;box-shadow:0 8px 24px var(--shadow);cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px var(--shadow)}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:var(--pale)}
+.nav{position:fixed;z-index:30;top:13px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:7px;border:1px solid var(--line);background:#fffbeaeb;backdrop-filter:blur(12px);border-radius:40px;box-shadow:0 5px 20px var(--shadow);width:max-content;max-width:calc(100% - 18px)}
+.nav button{border:0;border-radius:30px;padding:9px 13px;background:transparent;color:var(--ink);font-size:11px;cursor:pointer;white-space:nowrap}
+.nav button.active{background:var(--soft)}
+#cover{background:radial-gradient(ellipse at 50% 100%,#f4dc8c 0%,transparent 48%),linear-gradient(155deg,#fff9e6,#f5df94 58%,#f8eab9);text-align:center}
+.cover-content,.content{position:relative;z-index:2;width:min(760px,100%);text-align:center}
+#cover h1{color:#6f5316;text-shadow:0 3px 22px #fff4c6}
+#cover .eyebrow{color:#92701c}
+#cover .script{font-size:clamp(25px,5vw,34px);color:#a17b20}
+.cover-sub{max-width:560px;margin:12px auto;color:#725d2c}
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.moon{position:absolute;top:12%;right:12%;width:88px;height:88px;border-radius:50%;background:#fff9d9;box-shadow:0 0 25px #fff2b4,0 0 75px #f4d35a80;animation:moonGlow 4s ease-in-out infinite alternate}
+.moon:after{content:"";position:absolute;top:-7px;left:24px;width:83px;height:83px;border-radius:50%;background:#f8e9b6}
+@keyframes moonGlow{to{box-shadow:0 0 45px #fff2b4,0 0 100px #e9c64e90}}
+.star{position:absolute;color:#c79b2e;animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7) rotate(0)}to{opacity:1;transform:scale(1.25) rotate(30deg)}}
+.cloud{position:absolute;color:#fffdf1;opacity:.8;font-size:70px;filter:drop-shadow(0 4px 7px #c5a64b33);animation:drift 34s linear infinite}
+@keyframes drift{from{transform:translateX(-180px)}to{transform:translateX(110vw)}}
+.cast{display:flex;justify-content:center;align-items:end;gap:18px;margin:28px 0 25px}
+.person{display:flex;flex-direction:column;align-items:center;gap:3px;animation:bob 3s ease-in-out infinite}
+.person:nth-child(2){animation-delay:.8s}
+.person .emoji{font-size:clamp(64px,13vw,104px);filter:drop-shadow(0 7px 7px #a7832a35)}
+.person small{font-size:10px;letter-spacing:1px;color:#94701e}
+.person.dog{animation-delay:1.3s}
+.person.dog .emoji{font-size:clamp(45px,9vw,68px)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+.hint{font-size:11px;color:#8d722e;margin-top:17px}
+#birthday{background:linear-gradient(155deg,#fffbea,#fff0bb)}
+.sunflower{position:absolute;font-size:clamp(32px,6vw,52px);animation:flower 5s ease-in-out infinite;opacity:.85}
+@keyframes flower{50%{transform:translateY(-17px) rotate(12deg)}}
+.photo-frame{width:min(310px,82%);margin:25px auto 30px;padding:11px 11px 42px;background:#fffef7;transform:rotate(-2deg);box-shadow:0 15px 38px var(--shadow);border:1px solid #f0e4bd}
+.photo-frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f9edc7}
+.photo-caption{font-family:'Caveat',cursive;font-size:25px;margin-top:9px;color:#8f6d21}
+.letter{max-width:760px;margin:25px auto;padding:clamp(22px,5vw,42px);background:var(--cream);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px var(--shadow);text-align:left;cursor:pointer;transition:transform .25s,box-shadow .25s;position:relative}
+.letter:hover{transform:translateY(-4px);box-shadow:0 18px 40px var(--shadow)}
+.letter h2{text-align:center;font-size:31px}
+.letter p{white-space:pre-line;margin:0 0 18px}
+.letter .signature{font-family:'Caveat',cursive;font-size:25px;text-align:right;margin:22px 0 0}
+.tap-hint{text-align:center;font-size:10px;letter-spacing:2px;color:#a17b20;margin-top:24px;font-weight:700}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+#secret{background:radial-gradient(ellipse at 50% 100%,#f4dc8c 0%,transparent 48%),linear-gradient(155deg,#fff8df,#f4df9c);text-align:center}
+.secret-card{max-width:760px;margin:26px auto;padding:clamp(22px,5vw,42px);border:1px solid var(--line);border-radius:18px;background:#fffdf2;box-shadow:0 12px 34px var(--shadow);text-align:left}
+.secret-card h2{text-align:center;font-size:32px}
+.secret-card p{white-space:pre-line;margin:0 0 18px}
+.secret-text{display:none;animation:reveal .8s ease both}
+.secret-text.show{display:block}
+@keyframes reveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.footer{font-size:11px;color:#92752e;margin-top:38px}
+.music{position:fixed;right:14px;bottom:14px;z-index:35;border:1px solid var(--line);background:#fffbeaee;color:var(--ink);border-radius:30px;padding:11px 15px;font-size:12px;cursor:pointer;box-shadow:0 5px 18px var(--shadow)}
+.flash{position:fixed;inset:0;z-index:100;background:#fffef0;opacity:0;pointer-events:none}
+.flash.go{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:0}10%{opacity:1}27%{opacity:.75}100%{opacity:0}}
+.burst{position:fixed;z-index:101;pointer-events:none;color:#d5a52e;text-shadow:0 0 12px #fff5c0;animation:burst 1.6s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.7) rotate(180deg)}}
+.hidden{display:none!important}
+@media(max-width:520px){.nav button{padding:9px 10px;font-size:10px}.page{padding-left:16px;padding-right:16px}.moon{width:65px;height:65px}.moon:after{width:62px;height:62px;left:19px}.letter,.secret-card{padding:22px}.cover-sub{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+<nav class="nav" aria-label="Website chapters">
+ <button class="active" onclick="go('cover',0)">01 · Home</button>
+ <button onclick="go('birthday',1)">02 · Birthday</button>
+ <button onclick="go('secret',2)">03 · Secret</button>
+</nav>
+
+<section class="page" id="cover">
+ <div class="sky" id="sky"></div><div class="moon"></div>
+ <div class="cloud" style="top:19%;animation-duration:38s">☁</div>
+ <div class="cloud" style="top:76%;animation-duration:45s;animation-delay:-19s">☁</div>
+ <div class="cover-content">
+  <div class="eyebrow">A little universe made just for you</div>
+  <div class="script">A birthday surprise wrapped in sunshine</div>
+  <h1>Dear Paola,<br>18 Chapters of You</h1>
+  <p class="cover-sub">Some people make ordinary days feel brighter. This little corner of the universe is made to celebrate you.</p>
+  <div class="cast">
+   <div class="person"><span class="emoji">👦🏻</span><small>THE BOY</small></div>
+   <div class="person"><span class="emoji">👧🏻</span><small>THE GIRL</small></div>
+   <div class="person dog"><span class="emoji">🐶</span><small>THE LITTLE FRIEND</small></div>
+  </div>
+  <button class="btn" onclick="magic();go('birthday',1)">Open your little universe ✨</button>
+  <div class="hint">Made with a little sunshine and a lot of thought.</div>
+ </div>
+</section>
+
+<section class="page" id="birthday">
+ <span class="sunflower" style="top:10%;left:5%">🌻</span><span class="sunflower" style="bottom:8%;right:5%;animation-delay:1s">🌻</span>
+ <div class="content">
+  <div class="eyebrow">Chapter eighteen · A day worth celebrating</div>
+  <h2>Happy 18th Birthday, Pao!</h2>
+  <div class="script" style="font-size:29px;color:#a17b20">May your next chapter be golden.</div>
+  <div class="photo-frame">
+   <img src="https://user85907.na.imgto.link/public/20261226/6ac094fbf4c51014d1e44f3d-happy.avif" alt="Birthday photo of Paola">
+   <div class="photo-caption">A moment worth keeping ♡</div>
+  </div>
+  <article class="letter" onclick="magic()" aria-label="Birthday message. Tap for a magical light surprise.">
+   <div class="eyebrow" style="text-align:center">A letter from Mark</div>
+   <h2>Happy 18th Birthday, Pao!</h2>
+   <p>You know how much I care about you and how much your presence means to me. You have become one of the closest people in my life, and I hope you know how much I appreciate having you around.</p>
+   <p>I'm sorry for all the times I've annoyed you, for the moments when I have made you uncomfortable, and for the times you've felt embarrassed because of me. I'm also sorry if my feelings have placed you in a situation you never wanted to be in. I never wanted to make things difficult for you.</p>
+   <p>On your special day, I want to thank you for everything. I honestly wouldn't be where I am today without having met someone like you. Ikaw nga ang isa sa mga taong hinahangaan ko. Your intelligence, leadership, confidence, and the way you connect with other people are things I genuinely look up to. Thank you for becoming one of my inspirations and for motivating me to become a better version of myself.</p>
+   <p>Thank you for being there, even during moments when things feel a little awkward between us. I understand that there are boundaries, and I respect them. Your feelings are valid, and I don't want you to feel obligated to give me anything in return.</p>
+   <p>For your 18th birthday, I pray that God blesses you with more birthdays to celebrate, good health, genuine happiness, meaningful friendships, and healthy relationships. May He continue to guide you in every decision you make and protect you wherever life takes you.</p>
+   <p>Malapit na tayo sa katotohanan, and whatever that truth may be, I want you to know that I am willing to support you. I will respect your choices, even when they are different from what I hope for. Above everything, I pray that God keeps you safe and happy. Your presence is something I have always been grateful for, and I hope life gives you every beautiful thing you deserve.</p>
+   <div class="tap-hint">✦ TAP ANYWHERE ON THIS LETTER FOR A GOLDEN LIGHT SURPRISE ✦</div>
+  </article>
+  <div class="actions">
+   <button class="btn" onclick="magic()">Make a wish ✨</button>
+   <button class="btn secondary" onclick="go('secret',2)">One last message →</button>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="secret">
+ <div class="sky" id="sky2"></div><div class="moon"></div>
+ <div class="content">
+  <div class="eyebrow">The final chapter · A message from the heart</div>
+  <h2>One Last Secret</h2>
+  <div class="script" style="font-size:29px;color:#a17b20">Something I've wanted to tell you...</div>
+  <div class="secret-card">
+   <div id="secretPrompt" style="text-align:center">
+    <p style="text-align:center">Some words are easier to write when they come straight from the heart.</p>
+    <button class="btn" onclick="revealSecret()">Open my message ✨</button>
+   </div>
+   <article class="secret-text" id="secretText">
+    <div class="eyebrow" style="text-align:center">A message from the heart</div>
+    <h2>Dear Paola,</h2>
+    <p>Ilang beses ko mang pigilan ang sarili ko, ilang beses ko mang subukang lumayo, umiwas, hindi mamansin, at kalimutan ang nararamdaman ko, I always find myself coming back to the same realization: ikaw pa rin.</p>
+    <p>Hindi ko na rin alam kung paano ibabalik ang dating sitwasyon natin, or kung posible pa bang maging ganoon ulit ang lahat. But one thing I know is that I'm genuinely sorry for the times my feelings have made you uncomfortable. Hindi ko naman ginustong ilagay ka sa sitwasyong hindi mo hinihingi. I know I cannot blame you for not feeling the same way, because feelings are never something that should be forced.</p>
+    <p>Minsan naiisip ko rin kung ano ba ang mayroon ako na maaari mong hangaan. I know I still have so much to improve in myself, and there are times when I feel like I've already lost even before I had the chance to show you who I really am. But I don't want to spend my time comparing myself to others or pretending to be someone I'm not.</p>
+    <p>Instead, I want to work on myself. I want to grow, achieve things, and become someone I can genuinely be proud of. Not just because I want you to notice me, but because meeting you made me realize that I have so much more to become. Of course, a part of me hopes that someday, through my actions, achievements, and the person I am becoming, you'll get to see why I admire you so much.</p>
+    <p><strong>If there's one thing I would still hope for, it is the chance to court you.</strong></p>
+    <p>Gusto kitang makilala pa nang mas malalim, hindi lamang bilang taong hinahangaan ko from a distance, but as someone I would genuinely like to understand. I want to show you my intentions through consistency, respect, and actions rather than promises alone.</p>
+    <p>I am willing to be patient, but I also understand that waiting does not mean you owe me an answer or that you have to change your feelings for me. I respect your pace, your decisions, and whatever makes you comfortable. I don't want you to feel pressured by the love I am willing to give.</p>
+    <p>Hindi ko hinihiling na suklian mo agad ang nararamdaman ko. Ang hiling ko lang ay sana, kung maaari at kung komportable ka, mabigyan mo ako ng pagkakataong ipakita kung sino ako at kung gaano ako kaseryoso sa intensyon ko sa iyo.</p>
+    <p>I don't know what the future holds for us. I don't even know if the things I quietly hope for will ever happen. But I hope that, whatever happens, you will never regret being someone who became an important part of my life.</p>
+    <p><strong>Happy 18th birthday again, Paola.</strong></p>
+    <p>You deserve a life filled with beautiful opportunities, genuine people, and endless reasons to be happy.</p>
+    <p>And if there's one thing I want you to remember, it is this: I never wanted to be someone who would make your life heavier. I only wanted to be someone who could make it a little brighter.</p>
+    <p class="script" style="font-size:27px;text-align:right">With all sincerity,<br><strong>Mark</strong></p>
+   </article>
+  </div>
+  <button class="btn secondary" onclick="go('cover',0)">↶ Back to the beginning</button>
+  <div class="footer">A little website. A sincere message. A memory to keep. ♡</div>
+ </div>
+</section>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ Play music</button>
+<audio id="music" loop preload="none">
+ <source src="18%20VIOLIN%20COVER%20One%20Direction%2010YearsOfOneDirection.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function makeStars(container,count){
+ for(let i=0;i<count;i++){
+  const s=document.createElement('span');s.className='star';s.textContent=Math.random()>.5?'✦':'✧';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+  s.style.fontSize=(9+Math.random()*16)+'px';s.style.animationDelay=Math.random()*3+'s';
+  s.style.animationDuration=(1.5+Math.random()*3)+'s';container.appendChild(s);
+ }
+}
+makeStars(document.getElementById('sky'),65);
+makeStars(document.getElementById('sky2'),50);
+function go(id,index){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+ document.querySelectorAll('.nav button').forEach((b,i)=>b.classList.toggle('active',i===index));
+}
+function magic(){
+ const f=document.getElementById('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+ const symbols=['✦','✧','✨','★','❋','✺'];
+ for(let i=0;i<36;i++){
+  const b=document.createElement('span');b.className='burst';b.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  b.style.left=(45+Math.random()*10)+'vw';b.style.top=(42+Math.random()*16)+'vh';
+  b.style.fontSize=(14+Math.random()*22)+'px';
+  b.style.setProperty('--x',(Math.random()*560-280)+'px');b.style.setProperty('--y',(Math.random()*560-280)+'px');
+  document.body.appendChild(b);setTimeout(()=>b.remove(),1700);
+ }
+}
+function revealSecret(){
+ magic();document.getElementById('secretPrompt').classList.add('hidden');
+ document.getElementById('secretText').classList.add('show');
+}
+let musicOn=false;
+async function toggleMusic(){
+ const audio=document.getElementById('music'),btn=document.getElementById('musicBtn');
+ if(!musicOn){
+  try{await audio.play();musicOn=true;btn.textContent='♫ Pause music';}
+  catch(e){alert('The music file is not uploaded yet. Add the MP3 file to the same repository folder as index.html, keeping its exact filename.');}
+ }else{audio.pause();musicOn=false;btn.textContent='♫ Play music';}
+}
+</script>
+</body>
+</html>
